@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Papá! - 42 Años de Éxito</title>
+    <style>
+        /* Fuentes elegantes y reset */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0c10;
+            /* Fondo que simula la textura de un traje de rayas diplomáticas de alta costura */
+            background-image: linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 20px 100%;
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor de partículas (Billetes de dinero flotando) */
+        #money-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bill {
+            position: absolute;
+            background: #2e7d32;
+            color: #81c784;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 5px 10px;
+            border: 2px solid #1b5e20;
+            border-radius: 3px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            opacity: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Tarjeta Principal */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 650px;
+            background: rgba(15, 18, 26, 0.85);
+            border: 2px solid #d4af37; /* Borde Dorado */
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 20px rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: fadeInCard 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        @keyframes fadeInCard {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Detalles visuales estilo traje / corbata sutil */
+        .card-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 25px solid transparent;
+            border-right: 25px solid transparent;
+            border-top: 30px solid #d4af37;
+        }
+
+        /* Títulos */
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #d4af37;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: #a3a8b4;
+            margin-bottom: 30px;
+        }
+
+        /* El gran número 42 */
+        .age-badge {
+            font-family: 'Cinzel', serif;
+            font-size: 6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, #d4af37 70%, #aa7c11 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            line-height: 1;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 5px 15px rgba(212, 175, 55, 0.4));
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        /* Mensaje con transición al dar clic */
+        .message-box {
+            margin-top: 25px;
+            min-height: 80px;
+        }
+
+        .hidden-text {
+            display: none;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e2e8f0;
+            text-align: justify;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-left: 3px solid #d4af37;
+            border-radius: 4px;
+            animation: slideDown 0.6s ease out forwards;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Botón Estilo Gentleman */
+        .btn-premium {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 12px 35px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .btn-premium:hover {
+            background: #d4af37;
+            color: #0b0c10;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-premium:active {
+            transform: translateY(1px);
+        }
+
+        /* Firma o detalle inferior */
+        .footer-note {
+            margin-top: 35px;
+            font-size: 0.8rem;
+            color: #64748b;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenedor donde la magia del dinero lloverá -->
+    <div id="money-container"></div>
+
+    <!-- Tarjeta de felicitación principal -->
+    <div class="card-container">
+        <p class="subtitle">Homenaje al Jefe de Jefes</p>
+        <h1>¡FELIZ CUMPLEAÑOS!</h1>
+        
+        <div class="age-badge">42</div>
+        
+        <p style="font-size: 1.2rem; color: #d4af37; font-weight: 600; margin-bottom: 25px;">
+            Años de Elegancia, Trabajo Duro y Éxito
+        </p>
+
+        <div class="message-box">
+            <button class="btn-premium" id="reveal-btn" onclick="revealMessage()">Abrir Mensaje del Éxito</button>
+            <div class="hidden-text" id="birthday-message">
+                Papá, llegar a los 42 años vistiendo el éxito de la constancia, el esfuerzo y el amor por la familia es algo que merece celebrarse en grande. Gracias por ser nuestro líder, nuestro mejor ejemplo de elegancia ante la vida y el motor que nos impulsa a buscar nuestra propia fortuna. ¡Que este nuevo año esté lleno de salud, abundancia, nuevos negocios y momentos inolvidables! Te queremos muchísimo.
+            </div>
+        </div>
+
+        <div class="footer-note">
+            Diseñado con admiración • Hecho por tu hijo
+        </div>
+    </div>
+
+    <script>
+        // Función para generar la lluvia de billetes sutil y elegante
+        function createMoneyRain() {
+            const container = document.getElementById('money-container');
+            const maxBills = 25; // Cantidad controlada para mantener la elegancia sin saturar
+
+            for (let i = 0; i < maxBills; i++) {
+                setTimeout(() => {
+                    const bill = document.createElement('div');
+                    bill.classList.add('bill');
+                    
+                    // Elegimos aleatoriamente símbolos de éxito económico
+                    const symbols = ['$', '€', '100', 'GOLD', '$'];
+                    bill.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                    
+                    // Posicionamiento y tiempos aleatorios para naturalidad
+                    bill.style.left = Math.random() * 100 + 'vw';
+                    bill.style.animationDuration = (Math.random() * 3 + 4) + 's'; // Entre 4 y 7 segundos
+                    bill.style.fontSize = (Math.random() * 8 + 12) + 'px';
+                    
+                    container.appendChild(bill);
+
+                    // Reiniciar la animación limpiando el elemento viejo
+                    bill.addEventListener('animationend', () => {
+                        bill.remove();
+                        createSingleBill();
+                    });
+                }, i * 250);
+            }
+        }
+
+        // Función para mantener el flujo continuo de billetes individuales
+        function createSingleBill() {
+            const container = document.getElementById('money-container');
+            const bill = document.createElement('div');
+            bill.classList.add('bill');
+            const symbols = ['$', '100', '$$$'];
+            bill.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+            bill.style.left = Math.random() * 100 + 'vw';
+            bill.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            bill.style.fontSize = (Math.random() * 8 + 12) + 'px';
+            
+            container.appendChild(bill);
+            bill.addEventListener('animationend', () => {
+                bill.remove();
+                createSingleBill();
+            });
+        }
+
+        // Animación de transición para revelar el mensaje
+        function revealMessage() {
+            const btn = document.getElementById('reveal-btn');
+            const msg = document.getElementById('birthday-message');
+            
+            // Suavizado del botón desapareciendo
+            btn.style.opacity = '0';
+            btn.style.transform = 'scale(0.9)';
+            btn.style.transition = 'all 0.4s ease';
+            
+            setTimeout(() => {
+                btn.style.display = 'none';
+                msg.style.display = 'block';
+                // Añadimos un pequeño efecto extra a los billetes al abrir el mensaje
+                for(let i=0; i<15; i++) {
+                    createSingleBill();
+                }
+            }, 400);
+        }
+
+        // Iniciar la lluvia de billetes al cargar la página
+        window.onload = createMoneyRain;
+    </script>
+</body>
+</html>
